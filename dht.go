@@ -50,6 +50,7 @@ func (ms *dhtMsgSender) SendRequest(ctx context.Context, p peer.ID, pmes *dhtpb.
 
 	w := pbio.NewDelimitedWriter(s)
 	if err := w.WriteMsg(pmes); err != nil {
+		_ = s.Reset()
 		return nil, err
 	}
 
